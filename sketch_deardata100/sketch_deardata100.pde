@@ -1,25 +1,20 @@
+Fan fan;
+
 void setup ()
 {
   size(1500, 1850);// middle of canvas (750,925)
   PFont myFont = createFont("zapfino", 19);// load text in 
   textFont(myFont);
+  
+  fan= new Fan(750, 500, 245);
 }
 
 void draw()
 {
 
   background(252, 255, 214);
-  noStroke();
-  fill(255, 255, 255);
-  shininess(10);
-  beginShape(TRIANGLE_FAN);
-  vertex(750, 500);
-  vertex(750, 255);
-  vertex(995, 500);
-  vertex(750, 745);
-  vertex(505, 500);
-  vertex(750, 255);
-  endShape();
+  
+  fan.display();
 
   if (mouseX < 490 && mouseY > 610)
   {
@@ -75,3 +70,11 @@ void draw()
     text("quad=work", 100, 660);
   }
 }
+
+class fan 
+{
+  float x;
+  float y;
+  float size;
+  
+  
