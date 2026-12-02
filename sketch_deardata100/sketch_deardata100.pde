@@ -46,7 +46,7 @@ void draw()
     strokeWeight(3);
     line(58, 820, 82, 806);
     fill(210, 170, 0);
-    text("lines=food", 100, 820);
+    text("lines=food/drinks", 100, 820);
 
     stroke(40, 160, 70);
     strokeWeight(8);
@@ -54,7 +54,7 @@ void draw()
     point(70, 766);
     point(80, 776);
     fill(40, 160, 70);
-    text("points=drinks", 100, 780);
+    text("points=screenshots", 100, 780);
 
     noStroke();
     fill(30, 120, 220);
