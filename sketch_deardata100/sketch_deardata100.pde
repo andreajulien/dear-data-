@@ -12,7 +12,7 @@ Row work;
 void setup ()
 {
   size(1500, 1850);// middle of canvas (750,925)
-  PFont myFont = createFont("zapfino", 19);// load text in
+  PFont myFont = createFont("zapfino", 19);// loading text in
   textFont(myFont);
 
   fan= new Fan(750, 500, 245);
@@ -150,5 +150,87 @@ void display()
     vertex(x - size, y);
     vertex(x, y - size);
     endShape();
+  }
+}
+
+class Row
+{
+  int count;//no.shapes
+  float startX;//row start
+  float startY;
+  float endX; //row end 
+  float endY;
+  int shape;//num=shape printed
+
+  Row(int tempCount, float tempStartX, float tempStartY, float tempEndX, float tempEndY, int tempShape)
+  {
+    count = tempCount;
+    startX = tempStartX;
+    startY = tempStartY;
+    endX = tempEndX;
+    endY = tempEndY;
+    shape = tempShape;
+  }
+  void display()
+  {
+     for (int i = 0; i < count; i++)
+    {
+      
+      float amt = float(i) / count;
+      float x = lerp(startX, endX, amt);//startx,endx diff
+      float y = lerp(startY, endY, amt);//starty,endy diff
+
+     
+      float s = lerp(15, 30, amt);
+
+      if (shape == 1)
+      {
+        noStroke();
+        fill(193, 110, 55);
+        circle(x, y, s);
+      }
+      if (shape == 2)
+      {
+        noStroke();
+        fill(220, 40, 40);
+        ellipse(x, y, s * 1.3, s * 0.8);
+      }
+      if (shape == 3)
+      {
+        noStroke();
+        fill(240, 130, 20);
+        rect(x - s / 2, y - s / 3, s, s * 0.7);
+      }
+      if (shape == 4)
+      {
+        stroke(210, 170, 0);
+        strokeWeight(3);
+        line(x - s / 2, y + s / 3, x + s / 2, y - s / 3);
+      }
+      if (shape == 5)
+      {
+        stroke(40, 160, 70);
+        strokeWeight(10);
+        point(x, y);
+      }
+      if (shape == 6)
+      {
+        noStroke();
+        fill(30, 120, 220);
+        arc(x, y, s, s, radians(180), radians(360));
+      }
+      if (shape == 7)
+      {
+        noStroke();
+        fill(130, 60, 200);
+        triangle(x, y - s / 2, x - s / 2, y + s / 2, x + s / 2, y + s / 2);
+      }
+      if (shape == 8)
+      {
+        noStroke();
+        fill(230, 80, 160);
+        quad(x - s / 2, y - s / 3, x + s / 2, y - s / 2, x + s / 3, y + s / 3, x - s / 3, y + s / 2);
+      }
+    }
   }
 }
