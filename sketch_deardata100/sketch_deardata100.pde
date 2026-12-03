@@ -17,7 +17,7 @@ void setup ()
 
   fan= new Fan(750, 500, 245);
   
-  Table table = loadTable("DearData100 - Sheet1-7.csv", "header");
+  Table table = loadTable("DearData100 - Sheet1-8.csv", "header");
 
   int nSelfies     = 0;
   int nPeople      = 0;
@@ -28,6 +28,26 @@ void setup ()
   int nEvents      = 0;
   int nWork        = 0;
   
+for (int r = 0; r < 11; r++)
+  {
+    if (table.getString(r, "SELFIES") != null)    nSelfies     = nSelfies + table.getString(r, "SELFIES").replace(" ", "").length();
+    if (table.getString(r, "PEOPLE") != null)     nPeople      = nPeople + table.getString(r, "PEOPLE").replace(" ", "").length();
+    if (table.getString(r, "LANDSCAPES") != null) nLandscapes  = nLandscapes + table.getString(r, "LANDSCAPES").replace(" ", "").length();
+    if (table.getString(r, "FOOD/DRINK") != null) nFood        = nFood + table.getString(r, "FOOD/DRINK").replace(" ", "").length();
+    if (table.getString(r, "SCREENSHOT") != null) nScreenshots = nScreenshots + table.getString(r, "SCREENSHOT").replace(" ", "").length();
+    if (table.getString(r, "ANIMALS") != null)    nAnimals     = nAnimals + table.getString(r, "ANIMALS").replace(" ", "").length();
+    if (table.getString(r, "EVENTS") != null)     nEvents      = nEvents + table.getString(r, "EVENTS").replace(" ", "").length();
+    if (table.getString(r, "WORK") != null)       nWork        = nWork + table.getString(r, "WORK").replace(" ", "").length();
+  }
+
+  selfies     = new Row(nSelfies,     1005, 500, 1225, 500, 1); 
+  people      = new Row(nPeople,      930,  680, 1085, 835, 2); 
+  landscapes  = new Row(nLandscapes,  750,  755, 750,  975, 3); 
+  food        = new Row(nFood,        570,  680, 415,  835, 4); 
+  screenshots = new Row(nScreenshots, 495,  500, 275,  500, 5); 
+  animals     = new Row(nAnimals,     570,  320, 415,  165, 6); 
+  events      = new Row(nEvents,      750,  245, 750,  25,  7); 
+  work        = new Row(nWork,        930,  320, 1085, 165, 8); 
 }
 
 void draw()
@@ -36,6 +56,18 @@ void draw()
   background(252, 255, 214);
 
   fan.display();
+
+if (dist(mouseX, mouseY, 750, 500) < 450)
+  {
+    selfies.display();
+    people.display();
+    landscapes.display();
+    food.display();
+    screenshots.display();
+    animals.display();
+    events.display();
+    work.display();
+  }
 
   if (mouseX < 490 && mouseY > 610)
   {
