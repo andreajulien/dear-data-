@@ -1,5 +1,14 @@
 Fan fan;
 
+Row selfies;
+Row people;
+Row landscapes;
+Row food;
+Row screenshots;
+Row animals;
+Row events;
+Row work;
+
 void setup ()
 {
   size(1500, 1850);// middle of canvas (750,925)
@@ -7,6 +16,18 @@ void setup ()
   textFont(myFont);
 
   fan= new Fan(750, 500, 245);
+  
+  Table table = loadTable("DearData100 - Sheet1-7.csv", "header");
+
+  int nSelfies     = 0;
+  int nPeople      = 0;
+  int nLandscapes  = 0;
+  int nFood        = 0;
+  int nScreenshots = 0;
+  int nAnimals     = 0;
+  int nEvents      = 0;
+  int nWork        = 0;
+  
 }
 
 void draw()
