@@ -16,7 +16,7 @@ void setup ()
   textFont(myFont);
 
   fan= new Fan(750, 500, 245);
-  
+
   Table table = loadTable("DearData100 - Sheet1-8.csv", "header");
 
   int nSelfies     = 0;
@@ -27,8 +27,8 @@ void setup ()
   int nAnimals     = 0;
   int nEvents      = 0;
   int nWork        = 0;
-  
-for (int r = 0; r < 11; r++)
+
+  for (int r = 0; r < 11; r++)
   {
     if (table.getString(r, "SELFIES") != null)    nSelfies     = nSelfies + table.getString(r, "SELFIES").replace(" ", "").length();
     if (table.getString(r, "PEOPLE") != null)     nPeople      = nPeople + table.getString(r, "PEOPLE").replace(" ", "").length();
@@ -40,14 +40,14 @@ for (int r = 0; r < 11; r++)
     if (table.getString(r, "WORK") != null)       nWork        = nWork + table.getString(r, "WORK").replace(" ", "").length();
   }
 
-  selfies     = new Row(nSelfies,     1005, 500, 1225, 500, 1); 
-  people      = new Row(nPeople,      930,  680, 1085, 835, 2); 
-  landscapes  = new Row(nLandscapes,  750,  755, 750,  975, 3); 
-  food        = new Row(nFood,        570,  680, 415,  835, 4); 
-  screenshots = new Row(nScreenshots, 495,  500, 275,  500, 5); 
-  animals     = new Row(nAnimals,     570,  320, 415,  165, 6); 
-  events      = new Row(nEvents,      750,  245, 750,  25,  7); 
-  work        = new Row(nWork,        930,  320, 1085, 165, 8); 
+  selfies     = new Row(nSelfies, 1005, 500, 1225, 500, 1);
+  people      = new Row(nPeople, 930, 680, 1085, 835, 2);
+  landscapes  = new Row(nLandscapes, 750, 755, 750, 975, 3);
+  food        = new Row(nFood, 570, 680, 415, 835, 4);
+  screenshots = new Row(nScreenshots, 495, 500, 275, 500, 5);
+  animals     = new Row(nAnimals, 570, 320, 415, 165, 6);
+  events      = new Row(nEvents, 750, 245, 750, 25, 7);
+  work        = new Row(nWork, 930, 320, 1085, 165, 8);
 }
 
 void draw()
@@ -57,7 +57,7 @@ void draw()
 
   fan.display();
 
-if (dist(mouseX, mouseY, 750, 500) < 450)
+  if (dist(mouseX, mouseY, 750, 500) < 450)
   {
     selfies.display();
     people.display();
@@ -67,6 +67,11 @@ if (dist(mouseX, mouseY, 750, 500) < 450)
     animals.display();
     events.display();
     work.display();
+
+    fill(0);
+    textAlign(CENTER, CENTER);
+    text("total data points=104", fan.x, fan.y);
+    textAlign(LEFT, BASELINE);
   }
 
   if (mouseX < 490 && mouseY > 610)
@@ -138,7 +143,7 @@ class Fan
     size = tempSize;
   }
 
-void display()
+  void display()
   {
     noStroke();
     fill(255, 255, 255);
@@ -158,7 +163,7 @@ class Row
   int count;//no.shapes
   float startX;//row start
   float startY;
-  float endX; //row end 
+  float endX; //row end
   float endY;
   int shape;//num=shape printed
 
@@ -173,14 +178,14 @@ class Row
   }
   void display()
   {
-     for (int i = 0; i < count; i++)
+    for (int i = 0; i < count; i++)
     {
-      
+
       float amt = float(i) / count;
       float x = lerp(startX, endX, amt);//startx,endx diff
       float y = lerp(startY, endY, amt);//starty,endy diff
 
-     
+
       float s = lerp(15, 30, amt);
 
       if (shape == 1)
