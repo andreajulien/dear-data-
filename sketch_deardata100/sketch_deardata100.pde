@@ -76,9 +76,6 @@ void draw()
 
   if (mouseX < 490 && mouseY > 610)
   {
-    stroke(5);
-    fill(255);
-    rect(40, 610, 450, 350);
 
     println(mouseX, mouseY);
 
@@ -116,7 +113,7 @@ void draw()
 
     noStroke();
     fill(30, 120, 220);
-    arc(70, 740, 26, 26, PI, TWO_PI);
+    arc(70, 740, 26, 26, radians(180), radians(360));
     text("arcs=animals", 100, 740);
 
     fill(130, 60, 200);
